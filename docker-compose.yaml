@@ -1,0 +1,13 @@
+---
+services:
+  builder:
+    container_name: builder
+    hostname: builder
+    build:
+      context: ./
+      dockerfile: ./Dockerfile
+    tty: true
+    stdin_open: true
+    user: ${MY_UID}:${MY_GID}
+    volumes:
+      - "./:/src:rw"
